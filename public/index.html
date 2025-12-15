@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Dealership Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🚗 Elmostorad Auto</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/manager.html">Managers</a></li>
+                <li><a href="pages/employee.html">Employees</a></li>
+                <li><a href="pages/customer.html">Customers</a></li>
+                <li><a href="pages/car.html">Cars</a></li>
+                <li><a href="pages/contract.html">Contracts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Car Dealership Management System</h1>
+            <p>Modern, efficient, and reliable car management solution</p>
+            <button class="btn btn-primary" onclick="document.getElementById('overview').scrollIntoView({behavior: 'smooth'})">
+                Get Started
+            </button>
+        </div>
+        <div class="hero-background"></div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="overview" id="overview">
+        <div class="container">
+            <h2>Manage Your Dealership</h2>
+            <p class="section-subtitle">Complete control over all aspects of your car business</p>
+            
+            <div class="features-grid">
+                <!-- Managers Card -->
+                <div class="feature-card">
+                    <div class="card-icon">👔</div>
+                    <h3>Managers</h3>
+                    <p>Oversee operations and manage your dealership team</p>
+                    <a href="pages/manager.html" class="btn btn-secondary">Manage</a>
+                </div>
+
+                <!-- Employees Card -->
+                <div class="feature-card">
+                    <div class="card-icon">👨‍💼</div>
+                    <h3>Employees</h3>
+                    <p>Track and manage your sales and support staff</p>
+                    <a href="pages/employee.html" class="btn btn-secondary">Manage</a>
+                </div>
+
+                <!-- Customers Card -->
+                <div class="feature-card">
+                    <div class="card-icon">👥</div>
+                    <h3>Customers</h3>
+                    <p>Maintain customer database and contact information</p>
+                    <a href="pages/customer.html" class="btn btn-secondary">Manage</a>
+                </div>
+
+                <!-- Cars Card -->
+                <div class="feature-card">
+                    <div class="card-icon">🚙</div>
+                    <h3>Cars</h3>
+                    <p>Inventory management and car details</p>
+                    <a href="pages/car.html" class="btn btn-secondary">Manage</a>
+                </div>
+
+                <!-- Contracts Card -->
+                <div class="feature-card">
+                    <div class="card-icon">📋</div>
+                    <h3>Contracts</h3>
+                    <p>Handle sales agreements and contract management</p>
+                    <a href="pages/contract.html" class="btn btn-secondary">Manage</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Car Dealership Management System. All rights reserved.</p>
+            <p>Built with Saeed elltrhy ,ahmed mohamed,adel abdelnaser</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - Car Dealership Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🚗 AutoHub</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="manager.html">Managers</a></li>
+                <li><a href="employee.html">Employees</a></li>
+                <li><a href="customer.html" class="active">Customers</a></li>
+                <li><a href="car.html">Cars</a></li>
+                <li><a href="contract.html">Contracts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>👥 Customer Management</h1>
+            <p>Maintain and manage your customer database</p>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="container">
+            <!-- Customer Phone Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <h2>Customer Phone Numbers</h2>
+                    <button class="btn btn-primary" onclick="openModal('customerPhoneModal')">+ Add Phone Number</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Phone Number</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customerPhonesTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Customers Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <h2>Customers</h2>
+                    <button class="btn btn-primary" onclick="openModal('customerModal')">+ Add Customer</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>City</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal" id="customerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Customer</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="customerForm" onsubmit="event.preventDefault(); addCustomer();">
+                <div class="form-group">
+                    <label for="customerFirstName">First Name</label>
+                    <input type="text" id="customerFirstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerLastName">Last Name</label>
+                    <input type="text" id="customerLastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerCity">City</label>
+                    <input type="text" id="customerCity" name="city" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerRegistrationDate">Registration Date</label>
+                    <input type="date" id="customerRegistrationDate" name="registrationDate" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('customerModal')">Cancel</button>
+                    <button type="submit" id="customerSubmitBtn" class="btn btn-primary">Add Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer Phone Modal -->
+    <div class="modal" id="customerPhoneModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Phone Number</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="customerPhoneForm" onsubmit="event.preventDefault(); addCustomerPhone();">
+                <div class="form-group">
+                    <label for="customerPhoneCustomerId">Customer</label>
+                    <select id="customerPhoneCustomerId" name="customerId" required>
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhoneNumber">Phone Number</label>
+                    <input type="tel" id="customerPhoneNumber" name="phoneNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhoneType">Phone Type</label>
+                    <select id="customerPhoneType" name="phoneType" required>
+                        <option value="">Select Type</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Home">Home</option>
+                        <option value="Work">Work</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('customerPhoneModal')">Cancel</button>
+                    <button type="submit" id="customerPhoneSubmitBtn" class="btn btn-primary">Add Phone</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Car Dealership Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Populate dropdowns
+        function populateCustomerDropdowns() {
+            const select = document.getElementById('customerPhoneCustomerId');
+            if (!select) return;
+            
+            select.innerHTML = '<option value="">Select Customer</option>';
+            customers.forEach(customer => {
+                const option = document.createElement('option');
+                option.value = customer.id;
+                option.textContent = `${customer.firstName} ${customer.lastName}`;
+                select.appendChild(option);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            populateCustomerDropdowns();
+        });
+
+        const originalOpenModal = window.openModal;
+        window.openModal = function(modalId) {
+            if (modalId === 'customerPhoneModal') {
+                populateCustomerDropdowns();
+            }
+            originalOpenModal(modalId);
+        };
+    </script>
+</body>
+</html>

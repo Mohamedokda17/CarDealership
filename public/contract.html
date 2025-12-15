@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contracts - Car Dealership Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .status-completed {
+            background-color: #10b981;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #f59e0b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🚗 AutoHub</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="manager.html">Managers</a></li>
+                <li><a href="employee.html">Employees</a></li>
+                <li><a href="customer.html">Customers</a></li>
+                <li><a href="car.html">Cars</a></li>
+                <li><a href="contract.html" class="active">Contracts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>📋 Contract Management</h1>
+            <p>Handle sales agreements and contract management</p>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="container">
+            <!-- Contracts Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <h2>Contracts</h2>
+                    <button class="btn btn-primary" onclick="openModal('contractModal')">+ Add Contract</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Car</th>
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contractsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contract Modal -->
+    <div class="modal" id="contractModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Contract</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="contractForm" onsubmit="event.preventDefault(); addContract();">
+                <div class="form-group">
+                    <label for="contractCustomerId">Customer</label>
+                    <select id="contractCustomerId" name="customerId" required>
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contractCarId">Car</label>
+                    <select id="contractCarId" name="carId" required>
+                        <option value="">Select Car</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contractEmployeeId">Employee</label>
+                    <select id="contractEmployeeId" name="employeeId" required>
+                        <option value="">Select Employee</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contractDate">Contract Date</label>
+                    <input type="date" id="contractDate" name="contractDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="contractAmount">Amount ($)</label>
+                    <input type="number" id="contractAmount" name="amount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="contractStatus">Status</label>
+                    <select id="contractStatus" name="status" required>
+                        <option value="">Select Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('contractModal')">Cancel</button>
+                    <button type="submit" id="contractSubmitBtn" class="btn btn-primary">Add Contract</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Car Dealership Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Populate dropdowns
+        function populateContractDropdowns() {
+            const customerSelect = document.getElementById('contractCustomerId');
+            if (customerSelect) {
+                customerSelect.innerHTML = '<option value="">Select Customer</option>';
+                customers.forEach(customer => {
+                    const option = document.createElement('option');
+                    option.value = customer.id;
+                    option.textContent = `${customer.firstName} ${customer.lastName}`;
+                    customerSelect.appendChild(option);
+                });
+            }
+
+            const carSelect = document.getElementById('contractCarId');
+            if (carSelect) {
+                carSelect.innerHTML = '<option value="">Select Car</option>';
+                cars.forEach(car => {
+                    const option = document.createElement('option');
+                    option.value = car.id;
+                    option.textContent = `${car.brand} ${car.model} (${car.year})`;
+                    carSelect.appendChild(option);
+                });
+            }
+
+            const employeeSelect = document.getElementById('contractEmployeeId');
+            if (employeeSelect) {
+                employeeSelect.innerHTML = '<option value="">Select Employee</option>';
+                employees.forEach(emp => {
+                    const option = document.createElement('option');
+                    option.value = emp.id;
+                    option.textContent = `${emp.firstName} ${emp.lastName}`;
+                    employeeSelect.appendChild(option);
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            populateContractDropdowns();
+        });
+
+        const originalOpenModal = window.openModal;
+        window.openModal = function(modalId) {
+            if (modalId === 'contractModal') {
+                populateContractDropdowns();
+            }
+            originalOpenModal(modalId);
+        };
+    </script>
+</body>
+</html>

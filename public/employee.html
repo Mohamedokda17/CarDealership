@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees - Car Dealership Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🚗 AutoHub</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="manager.html">Managers</a></li>
+                <li><a href="employee.html" class="active">Employees</a></li>
+                <li><a href="customer.html">Customers</a></li>
+                <li><a href="car.html">Cars</a></li>
+                <li><a href="contract.html">Contracts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>👨‍💼 Employee Management</h1>
+            <p>Add, edit, and manage your sales and support staff</p>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="container">
+            <!-- Employee Phone Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <h2>Employee Phone Numbers</h2>
+                    <button class="btn btn-primary" onclick="openModal('employeePhoneModal')">+ Add Phone Number</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Employee</th>
+                            <th>Phone Number</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeePhonesTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Employees Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <h2>Employees</h2>
+                    <button class="btn btn-primary" onclick="openModal('employeeModal')">+ Add Employee</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Hire Date</th>
+                            <th>Salary</th>
+                            <th>Department</th>
+                            <th>Manager</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeesTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Modal -->
+    <div class="modal" id="employeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Employee</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="employeeForm" onsubmit="event.preventDefault(); addEmployee();">
+                <div class="form-group">
+                    <label for="employeeFirstName">First Name</label>
+                    <input type="text" id="employeeFirstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="employeeLastName">Last Name</label>
+                    <input type="text" id="employeeLastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="employeeHireDate">Hire Date</label>
+                    <input type="date" id="employeeHireDate" name="hireDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="employeeSalary">Salary</label>
+                    <input type="number" id="employeeSalary" name="salary" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="employeeDepartment">Department</label>
+                    <select id="employeeDepartment" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Service">Service</option>
+                        <option value="Finance">Finance</option>
+                        <option value="HR">HR</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="employeeManagerId">Manager</label>
+                    <select id="employeeManagerId" name="managerId" required>
+                        <option value="">Select Manager</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('employeeModal')">Cancel</button>
+                    <button type="submit" id="employeeSubmitBtn" class="btn btn-primary">Add Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Employee Phone Modal -->
+    <div class="modal" id="employeePhoneModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Phone Number</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="employeePhoneForm" onsubmit="event.preventDefault(); addEmployeePhone();">
+                <div class="form-group">
+                    <label for="employeePhoneEmployeeId">Employee</label>
+                    <select id="employeePhoneEmployeeId" name="employeeId" required>
+                        <option value="">Select Employee</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="employeePhoneNumber">Phone Number</label>
+                    <input type="tel" id="employeePhoneNumber" name="phoneNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="employeePhoneType">Phone Type</label>
+                    <select id="employeePhoneType" name="phoneType" required>
+                        <option value="">Select Type</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Office">Office</option>
+                        <option value="Home">Home</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('employeePhoneModal')">Cancel</button>
+                    <button type="submit" id="employeePhoneSubmitBtn" class="btn btn-primary">Add Phone</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Car Dealership Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Populate dropdowns
+        function populateEmployeeDropdowns() {
+            const managerSelect = document.getElementById('employeeManagerId');
+            if (managerSelect) {
+                managerSelect.innerHTML = '<option value="">Select Manager</option>';
+                managers.forEach(manager => {
+                    const option = document.createElement('option');
+                    option.value = manager.id;
+                    option.textContent = `${manager.firstName} ${manager.lastName}`;
+                    managerSelect.appendChild(option);
+                });
+            }
+
+            const employeeSelect = document.getElementById('employeePhoneEmployeeId');
+            if (employeeSelect) {
+                employeeSelect.innerHTML = '<option value="">Select Employee</option>';
+                employees.forEach(emp => {
+                    const option = document.createElement('option');
+                    option.value = emp.id;
+                    option.textContent = `${emp.firstName} ${emp.lastName}`;
+                    employeeSelect.appendChild(option);
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            populateEmployeeDropdowns();
+        });
+
+        const originalOpenModal = window.openModal;
+        window.openModal = function(modalId) {
+            if (modalId === 'employeeModal' || modalId === 'employeePhoneModal') {
+                populateEmployeeDropdowns();
+            }
+            originalOpenModal(modalId);
+        };
+    </script>
+</body>
+</html>

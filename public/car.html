@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars - Car Dealership Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🚗 AutoHub</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="manager.html">Managers</a></li>
+                <li><a href="employee.html">Employees</a></li>
+                <li><a href="customer.html">Customers</a></li>
+                <li><a href="car.html" class="active">Cars</a></li>
+                <li><a href="contract.html">Contracts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>🚙 Car Inventory Management</h1>
+            <p>Track and manage your car inventory</p>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="container">
+            <!-- Cars Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <h2>Cars</h2>
+                    <button class="btn btn-primary" onclick="openModal('carModal')">+ Add Car</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Brand</th>
+                            <th>Model</th>
+                            <th>Year</th>
+                            <th>Color</th>
+                            <th>Price</th>
+                            <th>VIN</th>
+                            <th>Mileage</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="carsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Car Modal -->
+    <div class="modal" id="carModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Car</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="carForm" onsubmit="event.preventDefault(); addCar();">
+                <div class="form-group">
+                    <label for="carBrand">Brand</label>
+                    <input type="text" id="carBrand" name="brand" required>
+                </div>
+                <div class="form-group">
+                    <label for="carModel">Model</label>
+                    <input type="text" id="carModel" name="model" required>
+                </div>
+                <div class="form-group">
+                    <label for="carYear">Year</label>
+                    <input type="number" id="carYear" name="year" min="1900" max="2099" required>
+                </div>
+                <div class="form-group">
+                    <label for="carColor">Color</label>
+                    <input type="text" id="carColor" name="color" required>
+                </div>
+                <div class="form-group">
+                    <label for="carPrice">Price ($)</label>
+                    <input type="number" id="carPrice" name="price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="carVin">VIN (Vehicle Identification Number)</label>
+                    <input type="text" id="carVin" name="vin" required>
+                </div>
+                <div class="form-group">
+                    <label for="carMileage">Mileage (km)</label>
+                    <input type="number" id="carMileage" name="mileage" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('carModal')">Cancel</button>
+                    <button type="submit" id="carSubmitBtn" class="btn btn-primary">Add Car</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Car Dealership Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

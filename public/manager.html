@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Managers - Car Dealership Management System</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🚗 AutoHub</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="manager.html" class="active">Managers</a></li>
+                <li><a href="employee.html">Employees</a></li>
+                <li><a href="customer.html">Customers</a></li>
+                <li><a href="car.html">Cars</a></li>
+                <li><a href="contract.html">Contracts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>👔 Manager Management</h1>
+            <p>Add, edit, and manage your dealership managers</p>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="container">
+            <!-- Manager Phone Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <h2>Manager Phone Numbers</h2>
+                    <button class="btn btn-primary" onclick="openModal('managerPhoneModal')">+ Add Phone Number</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Manager</th>
+                            <th>Phone Number</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="managerPhonesTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Managers Section -->
+            <div class="table-section">
+                <div class="section-title">
+                    <h2>Managers</h2>
+                    <button class="btn btn-primary" onclick="openModal('managerModal')">+ Add Manager</button>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Hire Date</th>
+                            <th>Salary</th>
+                            <th>Department</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="managersTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manager Modal -->
+    <div class="modal" id="managerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Manager</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="managerForm" onsubmit="event.preventDefault(); addManager();">
+                <div class="form-group">
+                    <label for="managerFirstName">First Name</label>
+                    <input type="text" id="managerFirstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="managerLastName">Last Name</label>
+                    <input type="text" id="managerLastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="managerHireDate">Hire Date</label>
+                    <input type="date" id="managerHireDate" name="hireDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="managerSalary">Salary</label>
+                    <input type="number" id="managerSalary" name="salary" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="managerDepartment">Department</label>
+                    <select id="managerDepartment" name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Operations">Operations</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Finance">Finance</option>
+                        <option value="HR">HR</option>
+                        <option value="Service">Service</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('managerModal')">Cancel</button>
+                    <button type="submit" id="managerSubmitBtn" class="btn btn-primary">Add Manager</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manager Phone Modal -->
+    <div class="modal" id="managerPhoneModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Phone Number</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="managerPhoneForm" onsubmit="event.preventDefault(); addManagerPhone();">
+                <div class="form-group">
+                    <label for="managerPhoneManagerId">Manager</label>
+                    <select id="managerPhoneManagerId" name="managerId" required>
+                        <option value="">Select Manager</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="managerPhoneNumber">Phone Number</label>
+                    <input type="tel" id="managerPhoneNumber" name="phoneNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="managerPhoneType">Phone Type</label>
+                    <select id="managerPhoneType" name="phoneType" required>
+                        <option value="">Select Type</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Office">Office</option>
+                        <option value="Home">Home</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('managerPhoneModal')">Cancel</button>
+                    <button type="submit" id="managerPhoneSubmitBtn" class="btn btn-primary">Add Phone</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Car Dealership Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Populate manager dropdown
+        function populateManagerDropdowns() {
+            const select = document.getElementById('managerPhoneManagerId');
+            if (!select) return;
+            
+            select.innerHTML = '<option value="">Select Manager</option>';
+            managers.forEach(manager => {
+                const option = document.createElement('option');
+                option.value = manager.id;
+                option.textContent = `${manager.firstName} ${manager.lastName}`;
+                select.appendChild(option);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            populateManagerDropdowns();
+            const modal = document.getElementById('managerPhoneModal');
+            if (modal) {
+                modal.addEventListener('show', populateManagerDropdowns);
+            }
+        });
+
+        // Override modal opening to populate dropdowns
+        const originalOpenModal = window.openModal;
+        window.openModal = function(modalId) {
+            if (modalId === 'managerPhoneModal') {
+                populateManagerDropdowns();
+            }
+            originalOpenModal(modalId);
+        };
+    </script>
+</body>
+</html>
